@@ -1,26 +1,113 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --teal: #4DBBBB;
+  --teal-dark: #3A9999;
+  --teal-light: #C8EAEA;
+  --coral: #E8834A;
+  --coral-light: #FAD5BC;
+  --soft-yellow: #F6F1E7;
+  --soft-green: #BFD8C0;
+  --cream: #F6F1E7;
+  --ink: #2C2C2C;
+  --white: #FFFFFF;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-teal: #4DBBBB;
+  --color-teal-dark: #3A9999;
+  --color-teal-light: #C8EAEA;
+  --color-coral: #E8834A;
+  --color-coral-light: #FAD5BC;
+  --color-soft-yellow: #F6F1E7;
+  --color-soft-green: #BFD8C0;
+  --color-cream: #F6F1E7;
+  --color-ink: #2C2C2C;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-playfair: var(--font-playfair-display);
+  --font-nunito: var(--font-nunito-sans);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-nunito-sans), sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  line-height: 1.2;
+}
+
+.section-title {
+  font-size: 2.25rem;
+  line-height: 1.3;
+}
+
+.subtitle {
+  font-size: 1.375rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-playfair-display), serif;
+}
+
+/* Hero mobile overrides */
+@media (max-width: 768px) {
+  .hero-text-block {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+    max-width: 100% !important;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .hero-body {
+    font-size: 0.85rem !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .hero-buttons {
+    flex-direction: column !important;
+    gap: 0.75rem !important;
+  }
+
+  .hero-buttons a {
+    width: 100% !important;
+    display: block !important;
+    text-align: center;
+  }
+
+  .hero-house-img {
+    max-height: 320px !important;
+  }
+}
+
+.offer-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.footer-quick-link {
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.footer-quick-link:hover {
+  color: var(--coral-light) !important;
+  opacity: 1;
+}
+
+.nav-link:hover {
+  color: rgba(255, 255, 255, 0.75) !important;
 }
